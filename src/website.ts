@@ -27,14 +27,14 @@ export async function website(db: Session, method: string, path: string, demo: b
       if (demo && pathname.startsWith('/assets/photos/')) {
         const photo = [...photos.values()].find(p => p.url === pathname)
         if (!photo) return new Response(null, {status:404})
-        return new Response(await readFile(new URL('../' + photo.file, import.meta.url)), {
+        return new Response(await readFile(photo.file), {
           headers: {'Content-Type':'image/jpeg', 'Cache-Control':'private, max-age=86400'},
         })
       }
       const asset = assets.get(pathname)
       if (!asset) return new Response(null, {status:404})
       const [file, type] = asset
-      const bytes = await readFile(new URL('../' + file, import.meta.url))
+      const bytes = await readFile(file)
       const library = pathname === '/assets/gsap.js' || pathname === '/assets/anime.js'
       return new Response(bytes, {headers:{ 'Content-Type': type, 'Cache-Control': type.startsWith('font/') || library ? 'public, max-age=86400' : 'no-cache' }})
     }

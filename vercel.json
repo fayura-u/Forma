@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "src/server.ts": {
+      "includeFiles": "{web/**,node_modules/gsap/dist/gsap.min.js,node_modules/animejs/dist/bundles/anime.esm.min.js,node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2,node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2,pexels-*.jpg}"
+    }
+  },
+  "env": { "FORMA_SAMPLE_EDITION": "1" }
+}

@@ -23,7 +23,7 @@ const server = createServer(async (req, res) => {
   try {
     const path = req.url ?? ''
     const handler = path.startsWith('/api/') || path.split('?')[0] === '/health' ? api : website
-    const response = await handler(db, req.method ?? '', path, !url)
+    const response = await handler(db, req.method ?? '', path, !url || process.env.FORMA_SAMPLE_EDITION === '1')
     const body = await response.bytes()
     res.writeHead(response.status, Object.fromEntries(response.headers))
     res.end(body)
