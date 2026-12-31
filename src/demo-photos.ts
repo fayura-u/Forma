@@ -10,13 +10,13 @@ export const photos = new Map<string, Photo & {file: string}>([
   }],
   ['rain-court', {
     url: '/assets/photos/court.jpg',
-    file: 'pexels-nici-gottstein-138431104-18950082.jpg',
+    file: 'pexels-nici-gottstein-138431104.jpg',
     alt: 'An amber entrance set into a white facade beneath a canopy of trees',
     credit: 'Nici Gottstein / Pexels · 18950082',
   }],
   ['canopy-room', {
     url: '/assets/photos/canopy.jpg',
-    file: 'pexels-luchik-14686150.jpg',
+    file: '1.jpg',
     alt: 'A cantilevered upper floor above a garden and a dark glazed facade',
     credit: 'Luchik / Pexels · 14686150',
   }],

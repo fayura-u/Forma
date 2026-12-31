@@ -9,6 +9,52 @@ let debounce
 
 // Motion enhances normal document links. Loading the libraries is optional.
 const preference = matchMedia('(prefers-reduced-motion: no-preference)')
+async function playIntro(dialog) {
+  const navigation = performance.getEntriesByType('navigation')[0]
+  const internal = document.referrer.startsWith(location.origin + '/')
+  if (!dialog || !preference.matches || navigation?.type === 'back_forward' ||
+      (internal && navigation?.type !== 'reload')) return
+
+  const close = () => dialog.close()
+  dialog.showModal()
+  const timeout = setTimeout(close, 10000)
+  preference.addEventListener('change', close, {once:true})
+  window.addEventListener('pagehide', close, {once:true})
+  dialog.addEventListener('close', () => {
+    clearTimeout(timeout)
+    preference.removeEventListener('change', close)
+    window.removeEventListener('pagehide', close)
+  }, {once:true})
+
+  try {
+    const track = dialog.querySelector('.load-track')
+    const logo = new Image()
+    logo.src = document.querySelector('link[rel="icon"]').href
+    const assets = [
+      logo.decode(),
+      document.fonts.load('400 16px Inter'),
+      document.fonts.load('500 12px Plex'),
+      ...Array.from(document.querySelectorAll('main img:not([loading="lazy"])'), img => img.decode()),
+    ]
+    let completed = 0
+    track.setAttribute('aria-valuenow', '0')
+    await Promise.allSettled(assets.map(asset => asset.finally(() => {
+      if (!dialog.open) return
+      const progress = ++completed / assets.length
+      track.firstElementChild.style.transform = `scaleX(${progress})`
+      track.setAttribute('aria-valuenow', String(Math.round(progress * 100)))
+    })))
+    if (!dialog.open) return
+    clearTimeout(timeout)
+    await dialog.animate([
+      {opacity:1, backdropFilter:'blur(24px)'},
+      {opacity:0, backdropFilter:'blur(0px)'},
+    ], {duration:550, easing:'ease-in-out', fill:'forwards'}).finished
+  } finally {
+    close()
+  }
+}
+playIntro(document.querySelector('#intro'))
 let motion
 async function setMotion() {
   if (!preference.matches) {
@@ -82,7 +128,7 @@ for (const link of document.querySelectorAll('[data-open]')) {
     show(document.getElementById(link.dataset.open))
   })
 }
-for (const dialog of document.querySelectorAll('dialog')) {
+for (const dialog of document.querySelectorAll('dialog:not(#intro)')) {
   dialog.querySelector('[data-close]').onclick = () => dialog.close()
   dialog.addEventListener('close', () => motion?.resetDialog(dialog))
   dialog.addEventListener('click', event => {

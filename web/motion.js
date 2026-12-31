@@ -220,7 +220,7 @@ export function mount() {
   let cover = $('.cover')
   const title = $('main h1')
   // Do not cover an already readable page when the libraries arrive late.
-  if (performance.now() < 1600 && scrollY < 10) {
+  if (!$('#intro[open]') && performance.now() < 1600 && scrollY < 10) {
     if (cover) coverTL = openCover(cover)
     else if (title) {
       titleTL = gsap.timeline()
@@ -233,15 +233,12 @@ export function mount() {
 
   // Mark the current reading position without taking control of scroll.
   const line = layer('reading-position',$('.mast'))
-  const mark = $('.mast .logo span')
-  const rotate = gsap.quickSetter(mark,'rotation','deg')
   const progress = gsap.quickSetter(line,'scaleX')
   let raf = 0
   function paint() {
     raf = 0
     const fraction = gsap.utils.clamp(0,1,scrollY / Math.max(1,document.documentElement.scrollHeight-innerHeight))
     if (cover) cover.style.setProperty('--drift', `${Math.min(cover.offsetHeight, Math.max(0,scrollY)) * .16}px`)
-    rotate(fraction * 180)
     progress(fraction)
   }
   function queuePaint() { raf ||= requestAnimationFrame(paint) }
@@ -323,7 +320,6 @@ export function mount() {
       for (const batch of running) batch.revert()
       running.clear()
       line.remove()
-      gsap.set(mark,{clearProps:'transform'})
     },
   }
 }

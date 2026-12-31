@@ -22,7 +22,7 @@ export async function website(db: Session, method: string, path: string, demo: b
   const missing = () => page('Not found', pathname, message('Page not found', 'This page is not in the journal.'), demo, 404)
   const size = 24
   try {
-    if (pathname === '/favicon.ico') return new Response(null, {status:204})
+    if (pathname === '/favicon.ico') return new Response(null, {status:302, headers:{Location:'/assets/forma.png'}})
     if (pathname.startsWith('/assets/')) {
       if (demo && pathname.startsWith('/assets/photos/')) {
         const photo = [...photos.values()].find(p => p.url === pathname)

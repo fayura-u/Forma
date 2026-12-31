@@ -1,4 +1,6 @@
 export const assets = new Map<string, [string, string]>([
+  ['/assets/forma.png', ['forma.png', 'image/png']],
+  ['/assets/intro.css', ['web/intro.css', 'text/css']],
   ['/assets/style.css', ['web/style.css', 'text/css']],
   ['/assets/journal.js', ['web/journal.js', 'text/javascript']],
   ['/assets/motion.js', ['web/motion.js', 'text/javascript']],

@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "src/server.ts": {
-      "includeFiles": "{web/**,node_modules/gsap/dist/gsap.min.js,node_modules/animejs/dist/bundles/anime.esm.min.js,node_modules/@fontsource*/**/*-latin-*-normal.woff2,pexels-*.jpg}"
+      "includeFiles": "{web/**,node_modules/gsap/dist/gsap.min.js,node_modules/animejs/dist/bundles/anime.esm.min.js,node_modules/@fontsource*/**/*-latin-*-normal.woff2,pexels-*.jpg,1.jpg,forma.png}"
     }
   },
   "env": {

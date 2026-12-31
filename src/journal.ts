@@ -31,7 +31,25 @@ function icon(name: keyof typeof paths) {
   return html`<svg class="icon ${name}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="${paths[name]}"/></svg>`
 }
 const grid = html`<span class="index-mark" aria-hidden="true"></span>`
-const logo = html`<a href="/" class="logo" aria-label="Forma home">Forma<span aria-hidden="true">*</span></a>`
+const mark = html`<span class="forma-mark" aria-hidden="true"></span>`
+const logo = html`<a href="/" class="logo" aria-label="Forma home">${mark}Forma</a>`
+function cube(outer: boolean) {
+  return html`<div class="${outer ? 'cube-outer' : 'cube-inner'}">
+    <div class="face front">${outer ? 'Processing' : ''}</div>
+    <div class="face back">${outer ? 'Please wait' : ''}</div>
+    <div class="face right">${outer ? mark : ''}</div>
+    <div class="face left">${outer ? mark : ''}</div>
+    <div class="face top"></div><div class="face bottom"></div>
+  </div>`
+}
+const intro = html`<dialog id="intro" aria-label="Loading Forma">
+  <div class="scene" aria-hidden="true">
+    <div class="cube-shadow"></div>
+    <div class="blur">${cube(false)}</div>
+    ${cube(true)}
+  </div>
+  <div class="load-track" role="progressbar" aria-label="Loading journal"><div></div></div>
+</dialog>`
 const num = (n: number) => String(n).padStart(2, '0')
 const filtersLink = (key: string, value: string) => '/projects?' + new URLSearchParams({[key]: value})
 
@@ -50,12 +68,17 @@ export function page(title: string, path: string, body: Markup, demo: boolean, s
   <meta name="description" content="Forma is an independent architecture journal. Read the current feature or explore buildings by issue, location and material.">
   ${demo ? html`<meta name="robots" content="noindex">` : ''}
   <title>${title} — Forma</title>
+  <link rel="icon" type="image/png" href="/assets/forma.png">
+  <link rel="apple-touch-icon" href="/assets/forma.png">
+  <link rel="preload" href="/assets/forma.png" as="image">
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/gsap.js" as="script" media="(prefers-reduced-motion: no-preference)">
   <link rel="modulepreload" href="/assets/anime.js" media="(prefers-reduced-motion: no-preference)">
   <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/intro.css">
   <script type="module" src="/assets/journal.js"></script>
 </head><body>
+  ${status === 200 ? intro : ''}
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast">
   ${logo}

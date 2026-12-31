@@ -1,0 +1,82 @@
+/* Cube adapted from Uiverse.io by dexter-st */
+#intro {
+  --size:clamp(100px,min(30vw,25svh),142px);
+  --loader-scale:.5;
+  --depth:calc(var(--size) / 2);
+  --duration:4.4s;
+  --core:var(--blue);
+  --glass:color-mix(in srgb,var(--blue) 12%,transparent);
+  inset:0;
+  height:100%;
+  max-height:none;
+  padding:0;
+  outline:0;
+  overflow:hidden;
+  color:#101b65;
+  background:rgb(232 230 224 / .64);
+  -webkit-backdrop-filter:blur(24px);
+  backdrop-filter:blur(24px);
+}
+#intro[open] {display:grid;place-items:center}
+#intro::backdrop {background:transparent}
+#intro .scene,#intro .load-track {scale:var(--loader-scale)}
+#intro .scene {
+  position:relative;
+  width:var(--size);
+  height:var(--size);
+  perspective:750px;
+  translate:0 calc(-12% * var(--loader-scale));
+}
+.cube-inner,.cube-outer,#intro .blur,.face {
+  position:absolute;
+  inset:0;
+}
+.cube-inner,.cube-outer {
+  transform-style:preserve-3d;
+  animation:cube-turn var(--duration) linear infinite;
+}
+.cube-inner {scale:.5 .5 .5;animation-direction:reverse}
+#intro .blur {filter:blur(2px);perspective:inherit}
+.face {
+  display:grid;
+  place-items:center;
+  font:550 calc(var(--size) * .12)/1 Inter,sans-serif;
+  letter-spacing:-.035em;
+  user-select:none;
+  background:var(--core);
+  box-shadow:inset 0 0 1px #000e,inset 0 0 12px -2px #0005,inset 0 0 64px 8px #0001;
+}
+.cube-outer .face {
+  color:white;
+  text-shadow:0 1px 4px #101b65;
+  background:linear-gradient(#fff6,transparent),
+    radial-gradient(circle at 50% -50%,var(--core) -20%,transparent 30%,var(--glass));
+  box-shadow:inset 0 0 2px #fffc,inset 0 0 12px -8px #fff7,inset 0 0 32px 16px #00000015;
+}
+.cube-outer .forma-mark {height:55%;filter:drop-shadow(0 1px 3px #101b6580)}
+.cube-outer .face:not(.top,.bottom) {backface-visibility:hidden}
+.face.front {transform:translateZ(var(--depth))}
+.face.right {transform:rotateY(90deg) translateZ(var(--depth))}
+.face.back {transform:rotateY(180deg) translateZ(var(--depth))}
+.face.left {transform:rotateY(-90deg) translateZ(var(--depth))}
+.face.top {transform:rotateX(90deg) translateZ(var(--depth))}
+.face.bottom {transform:rotateX(-90deg) translateZ(var(--depth))}
+.cube-shadow {
+  position:absolute;
+  inset:100% -10% -20%;
+  border-radius:50%;
+  background:rgb(23 31 21 / .35);
+  filter:blur(14px);
+}
+@keyframes cube-turn {
+  from {transform:rotateX(-12deg) rotateY(-38deg)}
+  to {transform:rotateX(-12deg) rotateY(-398deg)}
+}
+.load-track {
+  position:absolute;
+  top:calc(50% + var(--size) * .98 * var(--loader-scale));
+  width:calc(var(--size) * 1.45);
+  height:2px;
+  background:rgb(16 27 101 / .19);
+}
+.load-track div {height:100%;background:currentColor;transform-origin:left;transform:scaleX(0);transition:transform .14s ease-out}
