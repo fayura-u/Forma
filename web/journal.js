@@ -49,7 +49,7 @@ async function playIntro(dialog) {
     await dialog.animate([
       {opacity:1, backdropFilter:'blur(24px)'},
       {opacity:0, backdropFilter:'blur(0px)'},
-    ], {duration:550, easing:'ease-in-out', fill:'forwards'}).finished
+    ], {delay:500, duration:550, easing:'ease-in-out', fill:'forwards'}).finished
   } finally {
     close()
   }
